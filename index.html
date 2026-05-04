@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jitendra Kumar | Mathematics & Science Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --gold-dark: #8B6914;
+    --deep: #0D1117;
+    --deep2: #161B22;
+    --deep3: #21262D;
+    --text: #E6EDF3;
+    --text-muted: #8B949E;
+    --text-accent: #C9A84C;
+    --border: rgba(201,168,76,0.2);
+    --border-bright: rgba(201,168,76,0.5);
+    --green: #3FB950;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* --- NOISE TEXTURE OVERLAY --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 6rem 4rem;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border-bright);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    background: rgba(201,168,76,0.06);
+  }
+  .hero-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--gold) 0%, #F5E28A 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 420px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #E8D5A0; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-bright);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* --- HERO IMAGE --- */
+  .hero-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-img-frame {
+    position: relative;
+    width: 340px;
+    height: 420px;
+  }
+  .hero-img-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(201,168,76,0.03) 100%);
+    border: 1px solid var(--border-bright);
+    transform: rotate(3deg) scale(0.97);
+  }
+  .hero-img-bg2 {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    transform: rotate(-2deg) scale(0.98);
+  }
+  .hero-img-main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    z-index: 2;
+    background: linear-gradient(160deg, #1e3a2f 0%, #0d2018 40%, #1a1a2e 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  /* Stars/particles in background */
+  .hero-img-main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 15% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 30%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(ellipse at 50% 30%, rgba(30,100,60,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 10%, rgba(201,168,76,0.15) 0%, transparent 50%);
+  }
+  .hero-person-img {
+    width: 100%;
+    height: 95%;
+    object-fit: cover;
+    object-position: top center;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 30px rgba(0,80,40,0.5));
+  }
+  /* Glow under person */
+  .hero-img-main::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 40%;
+    background: radial-gradient(ellipse, rgba(30,90,60,0.6) 0%, transparent 70%);
+    z-index: 0;
+    border-radius: 50%;
+  }
+
+  /* Stat chips on image */
+  .stat-chip {
+    position: absolute;
+    z-index: 10;
+    background: rgba(13,17,23,0.92);
+    border: 1px solid var(--border-bright);
+    padding: 10px 16px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+  .stat-chip-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-chip-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+    display: block;
+  }
+  .chip-left { left: -40px; top: 80px; }
+  .chip-right { right: -40px; bottom: 100px; }
+
+  /* --- SECTION COMMON --- */
+  section { padding: 6rem 6rem; position: relative; }
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--text-muted); max-width: 520px; }
+  .divider { width: 60px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1.5rem 0; }
+
+  /* --- ABOUT --- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .about-stat {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .about-stat:hover { border-color: var(--border-bright); }
+  .about-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .about-stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+  .about-quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  /* Education timeline */
+  .edu-timeline { margin-top: 1.5rem; }
+  .edu-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year {
+    min-width: 48px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 600;
+    padding-top: 3px;
+  }
+  .edu-degree { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+  .edu-inst { font-size: 0.84rem; color: var(--text-muted); }
+  .edu-score {
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+
+  /* --- APPROACH --- */
+  .approach-bg {
+    background: var(--deep2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .approach-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .approach-card {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .approach-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .approach-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+  .approach-card:hover::before { opacity: 1; }
+  .approach-icon {
+    width: 48px; height: 48px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+  }
+  .approach-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .approach-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* --- EXPERIENCE --- */
+  .exp-card {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-top: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+  .exp-school { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+  .exp-badge {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    border: 1px solid var(--border-bright);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .exp-list li:last-child { border-bottom: none; }
+  .exp-list li::before {
+    content: '›';
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1.5;
+  }
+
+  /* --- SKILLS --- */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .skill-pill {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+
+  /* --- TESTIMONIALS --- */
+  .testimonials-bg { background: var(--deep2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-color: var(--border-bright); }
+  .testi-quote {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .testi-quote::before { content: '"'; color: var(--gold); font-size: 1.5rem; font-family: 'Playfair Display', serif; line-height: 0; vertical-align: -0.4em; margin-right: 4px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 0.88rem; }
+  .testi-role { font-size: 0.76rem; color: var(--text-muted); }
+
+  /* --- CONTACT --- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .contact-card {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+  }
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    transition: all 0.2s;
+    border: none;
+  }
+  .whatsapp-btn:hover { background: #20ba59; transform: translateY(-2px); }
+  .contact-info-list { list-style: none; margin-top: 2rem; }
+  .contact-info-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .contact-info-list li:last-child { border-bottom: none; }
+  .ci-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(201,168,76,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    background: var(--deep2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .footer-copy { font-size: 0.82rem; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+  .footer-links a { font-size: 0.82rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* --- FADE IN ANIMATION --- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 900px) {
+    section { padding: 4rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; gap: 3rem; }
+    .hero::after { display: none; }
+    .hero-image-wrap { order: -1; }
+    .hero-img-frame { width: 260px; height: 320px; }
+    .chip-left { left: -20px; }
+    .chip-right { right: -20px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .approach-cards, .testimonials-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Jitendra.</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text fade-in">
+    <div class="hero-label">Available for Mentoring</div>
+    <h1 class="hero-title">Jitendra<br><span>Kumar</span></h1>
+    <p class="hero-subtitle">Mathematics &amp; Science Educator — empowering students through concept-based learning and practical applications in Rajasthan.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#about" class="btn-outline">Explore My Work</a>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap fade-in" style="transition-delay:0.2s">
+    <div class="hero-img-frame">
+      <div class="hero-img-bg"></div>
+      <div class="hero-img-bg2"></div>
+      <div class="hero-img-main">
+        <!-- Using the actual image from the website with a different background achieved via CSS -->
+        <img
+          src="JK-Image.png"
+          alt="Jitendra Kumar"
+          class="hero-person-img"
+          onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').style.display='flex';"
+        />
+        <div class="img-fallback" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; flex-direction:column; gap:1rem;">
+          <div style="width:80px;height:80px;border-radius:50%;background:rgba(201,168,76,0.2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);">JK</div>
+          <span style="font-size:0.8rem;color:var(--text-muted);">Jitendra Kumar</span>
+        </div>
+      </div>
+      <div class="stat-chip chip-left">
+        <span class="stat-chip-val">3+</span>
+        <span class="stat-chip-label">Years Teaching</span>
+      </div>
+      <div class="stat-chip chip-right">
+        <span class="stat-chip-val">100%</span>
+        <span class="stat-chip-label">Pass Rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-in">
+      <div class="section-tag">Who I Am</div>
+      <h2 class="section-title">A Passion for Shaping Young Minds</h2>
+      <div class="divider"></div>
+      <p>I am a dedicated educator based in <strong>Barmer, Rajasthan</strong>, currently teaching at Mahatma Gandhi Government School, Burhan Ka Tala. With a strong foundation in Science and Mathematics, I transform complex concepts into accessible, engaging lessons.</p>
+      <blockquote class="about-quote">
+        My philosophy revolves around fostering genuine curiosity — teaching students not just the <em>what</em>, but the <em>why</em> and <em>how</em> behind every concept.
+      </blockquote>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">3+</div>
+          <div class="about-stat-label">Years of Experience</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">2</div>
+          <div class="about-stat-label">Core Subjects</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">100%</div>
+          <div class="about-stat-label">Pass Rate</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">∞</div>
+          <div class="about-stat-label">Curiosity Sparked</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in" style="transition-delay:0.15s">
+      <div class="section-tag">Education</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;margin-bottom:1rem;">Academic Background</h3>
+      <div class="edu-timeline">
+        <div class="edu-item">
+          <span class="edu-year">2019</span>
+          <div>
+            <div class="edu-degree">B.Ed. (General Science)</div>
+            <div class="edu-inst">University of Rajasthan</div>
+          </div>
+          <span class="edu-score">75.88%</span>
+        </div>
+        <div class="edu-item">
+          <span class="edu-year">2017</span>
+          <div>
+            <div class="edu-degree">B.Sc.</div>
+            <div class="edu-inst">JNU Jaipur</div>
+          </div>
+          <span class="edu-score">71.00%</span>
+        </div>
+        <div class="edu-item">
+          <span class="edu-year">2013</span>
+          <div>
+            <div class="edu-degree">Class 12th (Senior Secondary)</div>
+            <div class="edu-inst">RBSE</div>
+          </div>
+          <span class="edu-score">65.40%</span>
+        </div>
+        <div class="edu-item">
+          <span class="edu-year">2011</span>
+          <div>
+            <div class="edu-degree">Class 10th (Secondary)</div>
+            <div class="edu-inst">RBSE</div>
+          </div>
+          <span class="edu-score">62.67%</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="section-tag">Skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill">Curriculum Design</span>
+          <span class="skill-pill">Lab Demonstrations</span>
+          <span class="skill-pill">Student Assessment</span>
+          <span class="skill-pill">Classroom Management</span>
+          <span class="skill-pill">Empathetic Mentoring</span>
+          <span class="skill-pill">Lesson Planning</span>
+          <span class="skill-pill">Math Olympiad Prep</span>
+          <span class="skill-pill">Science Fairs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="approach-bg">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-tag" style="justify-content:center;">Teaching Philosophy</div>
+    <h2 class="section-title">How I Foster Learning</h2>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p class="section-desc" style="margin:0 auto;">Three pillars guide every lesson I teach — ensuring students don't just memorize, but truly understand.</p>
+  </div>
+  <div class="approach-cards">
+    <div class="approach-card fade-in">
+      <div class="approach-icon">🎯</div>
+      <h3>Concept-Based Learning</h3>
+      <p>Focusing on the <em>why</em> and <em>how</em> rather than rote memorization, ensuring deep foundational understanding that lasts a lifetime.</p>
+    </div>
+    <div class="approach-card fade-in" style="transition-delay:0.1s;">
+      <div class="approach-icon">🔬</div>
+      <h3>Practical Experiments</h3>
+      <p>Integrating real-world scientific demonstrations to make theoretical concepts tangible, memorable, and genuinely exciting for students.</p>
+    </div>
+    <div class="approach-card fade-in" style="transition-delay:0.2s;">
+      <div class="approach-icon">🌱</div>
+      <h3>Student Mentoring</h3>
+      <p>Providing individualized attention to guide students academically and support their personal growth beyond the classroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <div class="section-tag">Career</div>
+    <h2 class="section-title">Professional Path</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="exp-card fade-in" style="transition-delay:0.1s;">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Mathematics &amp; Science Teacher</div>
+        <div class="exp-school">Mahatma Gandhi Government School, Burhan Ka Tala · Barmer, Rajasthan</div>
+      </div>
+      <span class="exp-badge">3+ Years</span>
+    </div>
+    <ul class="exp-list">
+      <li>Designed and delivered comprehensive lesson plans for middle and high school students across Mathematics and Science subjects.</li>
+      <li>Improved student engagement by introducing interactive science experiments and hands-on learning activities.</li>
+      <li>Consistently achieved high class pass percentages through targeted, individualized mentoring and support.</li>
+      <li>Organized science fairs and math olympiad preparatory classes to develop competitive aptitude.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-tag" style="justify-content:center;">Social Proof</div>
+    <h2 class="section-title">What People Say</h2>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card fade-in">
+      <p class="testi-quote">Jitendra has a unique ability to make complex math problems feel simple. His patience and dedication are truly inspiring.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RK</div>
+        <div>
+          <div class="testi-name">Ramesh Kumar</div>
+          <div class="testi-role">Fellow Educator</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.1s;">
+      <p class="testi-quote">The science experiments in class completely changed my perspective. I look forward to his classes every single day.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RS</div>
+        <div>
+          <div class="testi-name">Rahul Sharma</div>
+          <div class="testi-role">Former Student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.2s;">
+      <p class="testi-quote">My son's grades improved drastically after being mentored by Jitendra Sir. He explains the "why" instead of just the "how".</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priya Singh</div>
+          <div class="testi-role">Parent</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.1s;">
+      <p class="testi-quote">Math used to be my biggest fear, but now it's my favourite subject thanks to his concept-based teaching approach.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NV</div>
+        <div>
+          <div class="testi-name">Neha Verma</div>
+          <div class="testi-role">Student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.2s;">
+      <p class="testi-quote">He brings incredible energy to the school. His dedication to student growth goes far beyond the classroom walls.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PR</div>
+        <div>
+          <div class="testi-name">Principal</div>
+          <div class="testi-role">MGGS School</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.3s;">
+      <p class="testi-quote">A phenomenal teacher who knows how to connect with students on a personal level. Highly recommended by all.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AD</div>
+        <div>
+          <div class="testi-name">Amit Desk</div>
+          <div class="testi-role">Colleague</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-in">
+      <div class="section-tag">Let's Connect</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Have a question about my teaching approach or want to discuss student mentoring? I'd love to hear from you — reach out directly on WhatsApp for the fastest response.</p>
+      <ul class="contact-info-list">
+        <li>
+          <div class="ci-icon">📍</div>
+          Barmer, Rajasthan, India
+        </li>
+        <li>
+          <div class="ci-icon">🏫</div>
+          MGGS, Burhan Ka Tala
+        </li>
+        <li>
+          <div class="ci-icon">📚</div>
+          Mathematics &amp; Science (Grades 6–12)
+        </li>
+      </ul>
+    </div>
+    <div class="fade-in" style="transition-delay:0.15s;">
+      <div class="contact-card">
+        <div style="font-size:3rem;margin-bottom:1rem;">✉️</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.75rem;">Direct Message</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Send a WhatsApp message for the fastest, most personal response. Available for queries, mentoring, and collaborations.</p>
+        <a href="https://api.whatsapp.com/send?phone=918890046318&text=Hello%20Jitendra%20Sir,%20I%20would%20like%20to%20connect%20with%20you!" class="whatsapp-btn" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">Jitendra.</a>
+  <span class="footer-copy">© 2026 Jitendra Kumar. All rights reserved.</span>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Trigger hero immediately
+  setTimeout(() => {
+    document.querySelector('.hero-text')?.classList.add('visible');
+    document.querySelector('.hero-image-wrap')?.classList.add('visible');
+  }, 100);
+</script>
+</body>
+</html>
