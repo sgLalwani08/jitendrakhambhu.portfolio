@@ -17,11 +17,11 @@ jitendra_portfolio/
 ├── JK-Image.png     ← Your photo (download separately, see above)
 └── README.txt       ← This file
 
-TO HOST ONLINE (Free)
+TO HOST ONLINE (by hosting)
 ---------------------
 Upload the entire folder to:
 • https://netlify.com  (drag & drop the folder)
 • https://pages.github.com
 • Any web hosting service
 
-© 2026 Jitendra Kumar
+© 2026 Jitendra 
